@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+cache/
+third_party/
+artifacts/
+*.log
+.env
+*.token
+

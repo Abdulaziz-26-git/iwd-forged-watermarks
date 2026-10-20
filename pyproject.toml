@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iwd-project"
+version = "0.1.0"
+description = "Week-one pilot for inherited-watermark detection"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.8.0", "transformers==4.56.2", "peft==0.17.1",
+  "accelerate==1.10.1", "datasets==4.1.1", "numpy==2.2.6",
+  "scipy==1.16.2", "huggingface-hub==0.35.1", "safetensors==0.6.2",
+  "psutil==7.1.0", "pytest==8.4.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
