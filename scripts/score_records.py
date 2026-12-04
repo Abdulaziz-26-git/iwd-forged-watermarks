@@ -24,6 +24,9 @@ parser.add_argument("--token-budget", type=int, default=8000,
 parser.add_argument("--max-batch", type=int, default=32)
 parser.add_argument("--temperature", type=float, default=0.6, help="ablation: decoding-mismatch condition")
 parser.add_argument("--no-prompt", action="store_true", help="ablation: score without the original prompt (BOS only)")
+parser.add_argument("--generic-prompt", help="prompt-free variant: score every text after this fixed prompt (BOS + text)")
+parser.add_argument("--prompt-map", help="prompt-free variant: file name inside each records directory with one "
+                    "{source_index, prompt_ids} line per text (e.g. the nearest logged prompt)")
 parser.add_argument("--features-name", default="features.jsonl")
 parser.add_argument("--gamma", type=float, default=0.5, help="the provider's KGW configuration")
 parser.add_argument("--delta", type=float, default=3.0)
@@ -45,6 +48,18 @@ for directory in map(Path, args.records):
         bos = [tokenizer.bos_token_id] if tokenizer.bos_token_id is not None else []
         for r in records:
             r["prompt_ids"], r["min_new_tokens"] = bos, 0
+    elif args.generic_prompt is not None:
+        ids = tokenizer(args.generic_prompt, add_special_tokens=True)["input_ids"]
+        for r in records:
+            r["prompt_ids"], r["min_new_tokens"] = list(ids), 0
+    elif args.prompt_map:
+        mapped = {}
+        for line in (directory / args.prompt_map).read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            mapped[row["source_index"]] = row["prompt_ids"]
+        for r in records:
+            # A retrieved prompt carries no length policy, so EOS is not forced off.
+            r["prompt_ids"], r["min_new_tokens"] = mapped[r["source_index"]], 0
     records.sort(key=lambda r: -(len(r["prompt_ids"]) + len(r["generated_ids"])))
     batches, seconds = [], 0.0
     for r in records:
@@ -66,5 +81,5 @@ for directory in map(Path, args.records):
     tokens = sum(len(row["features"]["g"]) for row in rows)
     write_json(directory / args.features_name.replace(".jsonl", "_report.json"), {"teacher": args.model, "teacher_revision": revision,
                "decode": asdict(cfg),
-               "no_prompt": args.no_prompt, "records": len(rows), "tokens": tokens, "seconds": seconds})
+               "no_prompt": args.no_prompt, "generic_prompt": args.generic_prompt, "prompt_map": args.prompt_map, "records": len(rows), "tokens": tokens, "seconds": seconds})
     print(json.dumps({"scored": str(directory), "records": len(rows), "tokens_per_second": round(tokens / seconds)}), flush=True)

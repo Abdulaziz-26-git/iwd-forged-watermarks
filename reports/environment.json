@@ -1,0 +1,33 @@
+{
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "transformers": "4.56.2",
+  "peft": "0.17.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "gpu_memory_gib": 15.89398193359375,
+  "capability": [
+    12,
+    0
+  ],
+  "compiled_architectures": [
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "driver": "616.56",
+  "bf16_matmul_passed": true,
+  "hf_token_present": false,
+  "model_access": {
+    "meta-llama/Llama-3.2-3B-Instruct": "GatedRepoError",
+    "meta-llama/Llama-3.2-1B-Instruct": "GatedRepoError",
+    "Qwen/Qwen2.5-0.5B-Instruct": "available"
+  }
+}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=5pt, width=0.98\linewidth, height=3.9cm, xtick={0,1,2,3},
+  xticklabels={{bin 0 (lowest)}, bin 1, bin 2, {bin 3 (highest)}}, xlabel={Teacher entropy bin},
+  ylabel={Green $-$ expected}, ymin=-0.42, ymax=0.05, legend columns=5,
+  legend image code/.code={\fill[#1] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, cells={anchor=west}},
+  tick label style={font=\scriptsize}, label style={font=\small}, enlarge x limits=0.15]
+\addplot[fill=black!60, draw=none] coordinates {(0,0.0000) (1,0.0000) (2,-0.0001) (3,-0.0001)};
+\addlegendentry{Genuine}
+\addplot[fill=gray!40, draw=none] coordinates {(0,0.0000) (1,0.0000) (2,-0.0479) (3,-0.3822)};
+\addlegendentry{Raw student}
+\addplot[fill=red!70!black, draw=none] coordinates {(0,0.0001) (1,0.0000) (2,-0.0154) (3,-0.2086)};
+\addlegendentry{DITTO}
+\addplot[fill=orange!80!black, draw=none] coordinates {(0,0.0001) (1,0.0001) (2,-0.0058) (3,-0.0978)};
+\addlegendentry{Rank 256 + DITTO}
+\addplot[fill=blue!50, draw=none] coordinates {(0,0.0001) (1,0.0008) (2,0.0022) (3,-0.0117)};
+\addlegendentry{1B, true key}
+\end{axis}
+\end{tikzpicture}

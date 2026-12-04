@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.98\linewidth, height=4.5cm, xmode=log, ymode=log, log basis x=10,
+  xtick={50,100,200,500,1000}, xticklabels={50,100,200,500,1000}, xlabel={Tokens},
+  ytick={0.1,1,10,100}, yticklabels={0.1,1,10,100}, ymin=0.04, ymax=150,
+  ylabel={Forgeries accepted (\%)}, legend columns=2, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, cells={anchor=west}},
+  tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot[blue!70!black, dashed, mark=*, mark options={solid, fill=white}] coordinates {(50,16.500) (100,54.600) (200,81.200) (500,89.900) (1000,91.650)};
+\addlegendentry{KGW detector}
+\addplot[blue!70!black, thick, mark=*] coordinates {(50,1.650) (100,1.150) (200,1.250) (500,0.950) (1000,0.850)};
+\addlegendentry{KGW + IWD}
+\addplot[red!70!black, dashed, mark=square*, mark options={solid, fill=white}] coordinates {(50,7.300) (100,30.000) (200,53.700) (500,70.400) (1000,76.100)};
+\addlegendentry{SynthID detector}
+\addplot[red!70!black, thick, mark=square*] coordinates {(50,3.800) (100,7.000) (200,8.400) (500,8.400) (1000,8.200)};
+\addlegendentry{SynthID + IWD}
+\addplot[green!50!black, dashed, mark=triangle*, mark options={solid, fill=white}] coordinates {(50,41.600) (100,70.300) (200,78.700) (500,85.400) (1000,88.700)};
+\addlegendentry{DualGuard detector}
+\addplot[green!50!black, thick, mark=triangle*] coordinates {(50,11.600) (100,9.600) (200,8.900) (500,9.600) (1000,10.200)};
+\addlegendentry{DualGuard + IWD}
+\addplot[orange!80!black, dashed, mark=diamond*, mark options={solid, fill=white}] coordinates {(200,13.400) (1000,43.300)};
+\addlegendentry{KGW, CDG-KD detector}
+\addplot[orange!80!black, thick, mark=diamond*] coordinates {(200,0.500) (1000,0.500)};
+\addlegendentry{KGW, CDG-KD + IWD}
+\end{axis}
+\end{tikzpicture}

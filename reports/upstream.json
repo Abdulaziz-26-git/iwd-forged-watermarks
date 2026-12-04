@@ -1,0 +1,29 @@
+{
+  "ditto": {
+    "repo": "hsannn/ditto",
+    "revision": "b35314747efc4dab59cda6ed6d9cc7fbf6535d71",
+    "local": "third_party\\ditto"
+  },
+  "markllm": {
+    "repo": "THU-BPM/MarkLLM",
+    "revision": "0a4fe8c642b31b8a8c4993615b1c70a0c300d918",
+    "local": "third_party\\markllm"
+  },
+  "spoofing_detection": {
+    "repo": "eth-sri/watermark-spoofing-detection",
+    "revision": "ac7d9859cf53f32ff9e1ff30685fca9944d057f4",
+    "local": "third_party\\spoofing_detection"
+  },
+  "contrastive_watermark": {
+    "repo": "UCSB-NLP-Chang/contrastive-watermark",
+    "revision": "6de93c246e73ec9ebf5e4b33ca3b23548c884d8c",
+    "archive_sha256": "818211135431708fcdcb560a66ba5a49a6711543b6b6491c49baeaed273b007f",
+    "local": "third_party\\contrastive_watermark"
+  },
+  "dualguard": {
+    "repo": "hlee-top/DualGuard",
+    "revision": "aad008ba799371ec854168e8b193b99e666b68b8",
+    "archive_sha256": "cb32b4ada20828cfc3cbe922cb2bfb6b7d415840df1720cec21ba70866a7aeb6",
+    "local": "third_party\\dualguard"
+  }
+}

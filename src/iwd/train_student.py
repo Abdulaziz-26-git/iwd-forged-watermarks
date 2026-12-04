@@ -13,6 +13,11 @@ import json
 import random
 from pathlib import Path
 import torch
+import transformers.utils.import_utils as _import_utils
+# Trainer imports Hugging Face `datasets` (and with it pyarrow) only to handle
+# datasets.Dataset inputs; we pass a plain torch dataset. Windows Smart App
+# Control blocks pyarrow's DLLs on this machine, so skip that import.
+_import_utils._datasets_available = False
 from peft import LoraConfig, get_peft_model
 from transformers import AutoTokenizer, Trainer, TrainingArguments
 from .pilot import eos_tokens, load_model

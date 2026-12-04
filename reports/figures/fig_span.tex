@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.98\linewidth, height=4.6cm, ymode=log, xmin=0, xmax=1000, ymin=0.1, ymax=316.8,
+  xlabel={Window centre (token)}, ylabel={Window score $S$}, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, cells={anchor=west}},
+  tick label style={font=\scriptsize}, label style={font=\small}]
+\fill[red!10] (axis cs:900,0.1) rectangle (axis cs:1000,316.8);
+\addplot[red!70!black, thick, mark=*, mark size=1.5pt] coordinates {(100,2.75) (200,2.11) (300,0.98) (400,4.71) (500,1.86) (600,0.45) (700,0.27) (800,0.16) (900,158.40)};
+\addlegendentry{100 forged tokens at the end (shaded)}
+\addplot[black!60, thick, mark=o, mark size=1.5pt] coordinates {(100,3.07) (200,7.14) (300,5.17) (400,0.66) (500,0.47) (600,1.27) (700,2.76) (800,0.10) (900,0.10)};
+\addlegendentry{genuine document}
+\addplot[dashed, black] coordinates {(0,16.74) (1000,16.74)};
+\addlegendentry{joint window threshold}
+\end{axis}
+\end{tikzpicture}

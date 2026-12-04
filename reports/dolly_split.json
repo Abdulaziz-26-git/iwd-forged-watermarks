@@ -1,0 +1,15 @@
+{
+  "source": "third_party\\ditto\\datasets\\dolly_cw.jsonl",
+  "source_sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+  "source_rows": 15011,
+  "unique_prompts": 14821,
+  "seed": 42,
+  "counts": {
+    "train": 9900,
+    "test": 100,
+    "reserve": 4821
+  },
+  "split_policy": "deduplicate normalized prompts before seeded shuffle; 9900 training + 100 test from 10k selected prompts",
+  "human_answers_used_as_targets": false,
+  "scope": "local reproducible split; does not claim authors' exact held-out indices"
+}
